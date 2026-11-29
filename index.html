@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" data-pf>
+<meta name="viewport" content="width=device-width,initial-scale=1" data-pf>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Data Engineer 포트폴리오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141210%27/%3E%3Crect x=%277%27 y=%2718%27 width=%274%27 height=%277%27 fill=%27%23e7e4df%27/%3E%3Crect x=%2714%27 y=%2712%27 width=%274%27 height=%2713%27 fill=%27%23e7e4df%27/%3E%3Crect x=%2721%27 y=%277%27 width=%274%27 height=%2718%27 fill=%27%23c8371e%27/%3E%3C/svg%3E">
+<title data-pf>Portfolio · 윤동민</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-pf>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" data-pf>
+<style data-pf>
+/* VOICE: 차분한 엔지니어링 레저 — 사실·기간·기술을 정확히 정렬
+   IDEA: 설계 사무소의 공정표 + 프로젝트 카드 보드
+   PICTURE: 개요의 회사별 간트 타임라인, 프로젝트 카드 커버의 분류 아이콘
+   COLOUR and TYPE: stone 바탕, 검정 잉크, 벽돌색 포인트, 흰 패널 / Schibsted Grotesk + Noto Sans KR
+   LAYOUT: 왼쪽 탭 사이드바 + 한 번에 한 섹션, 820px 이하 상단 가로 탭 */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#ece8e2);
+--mute:light-dark(#5f5a54,#a39d95);--rule:light-dark(#cbc6bf,#3a3632);--brick:light-dark(#c8371e,#e8603f);
+--soft:light-dark(#f3f1ed,#2a2622);--bar:light-dark(#141210,#ece8e2);--barTxt:light-dark(#fff,#171513);
+--c1:light-dark(#24201c,#3a342e);--c2:light-dark(#c8371e,#b5452e);--c3:light-dark(#857a6d,#6d6459);--c4:light-dark(#5b4a3f,#6e5a4c);--c5:light-dark(#3f4a52,#4c5862)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{word-break:keep-all}h1,h2,h3,.num{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;padding:28px 18px;border-right:1px solid var(--rule);background:var(--bg);z-index:5}
+.who b{display:block;font:800 22px/1.1 "Schibsted Grotesk","Noto Sans KR",sans-serif}.who span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tab{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;min-height:44px;padding:0 12px;border-radius:6px;color:var(--mute);font-size:15px}
+.tab:hover{background:var(--soft);color:var(--ink)}.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.sync{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.sync button{min-height:36px;font-size:13px;padding:0 10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.dot.ok{background:#2f9e5b}.dot.warn{background:var(--brick)}
+main{padding:clamp(20px,3.5vw,48px) max(4vw,16px);max-width:1240px;width:100%}
+.view[hidden]{display:none}
+.notice{padding:12px 16px;border:1px solid var(--brick);border-radius:6px;background:var(--panel);font-size:14px;display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.notice.on{display:flex}
+.howto{background:var(--panel);border:1px solid var(--rule);border-radius:6px;font-size:14px;margin-bottom:20px}
+.howto summary{padding:10px 16px;cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.howto>div{padding:0 16px 14px}.howto ol{margin:6px 0 12px;padding-left:20px}.howto h4{margin:10px 0 2px;font-size:14px}.howto p{margin:4px 0;color:var(--mute)}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+.hero h1{font-size:clamp(28px,3.8vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance;font-weight:800;max-width:24ch}
+.lead{max-width:68ch;color:var(--mute);margin:0 0 16px}
+.contact{display:flex;flex-wrap:wrap;gap:8px}
+.chipl{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--rule);border-radius:20px;background:var(--panel);font-size:14px;text-decoration:none}
+.chipl svg{color:var(--brick)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px;display:flex;gap:12px;align-items:center}
+.kpi i{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--brick)}
+.kpi .num{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}.kpi small{display:block;color:var(--mute);font-size:13px}
+.card-p{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:18px clamp(12px,2vw,22px)}
+.h3{font-size:16px;margin:0 0 12px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}.fig .bar{cursor:pointer}.fig .bar:hover rect{opacity:.85}
+.strengths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.str{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.str i{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.str b{display:block;font-family:"Schibsted Grotesk",sans-serif;margin-bottom:4px}.str p{margin:0;color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chip{min-height:40px;border-radius:20px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],select{font:inherit;font-size:16px;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
+input[type=search]{flex:1 1 200px}
+.count{font-size:13px;color:var(--mute);margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.08)}
+.cv{position:relative;height:96px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,rgb(255 255 255/.07) 0 1px,transparent 1px 24px)}
+.cv svg{opacity:.95}.cv .k{font-size:12px;font-weight:700;letter-spacing:.02em;background:rgb(0 0 0/.25);padding:2px 8px;border-radius:10px}
+.cv.poc .k{background:#fff;color:var(--c2)}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .per{font-size:13px;color:var(--mute)}.cb h3{margin:0;font-size:17px;line-height:1.35}
+.cb .sum{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.tag{font-size:12px;padding:2px 8px;border-radius:3px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.tag.r{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cb .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.cb .foot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cb .foot b{color:var(--brick);font-weight:700;white-space:nowrap;flex:none;margin-left:8px}
+.empty{padding:24px 16px;color:var(--mute);background:var(--panel);border-radius:8px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.sheet{background:var(--panel);border-radius:12px;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative}
+.sheet .cv{height:120px;border-radius:12px 12px 0 0}
+.sheet .x{position:absolute;top:10px;right:10px;min-height:40px;width:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.35);color:#fff;border:0}
+.mb{padding:20px clamp(16px,3vw,28px) 28px}.mb h3{font-size:22px;margin:4px 0 6px}
+.mb dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px 12px;margin:14px 0;font-size:14px}.mb dt{color:var(--mute)}.mb dd{margin:0}
+.pub{border-top:1px dashed var(--rule);padding-top:10px;font-size:14px}.pub>b.lbl{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.pub h4{font-size:15px;margin:14px 0 4px}.pub h5{font-size:14px;margin:10px 0 2px;color:var(--mute)}.pub ul{margin:2px 0;padding-left:18px}.pub li{margin:2px 0}.pub p{margin:4px 0}
+.pub table{font-size:13px;margin:6px 0}.pub td,.pub th{padding:6px 10px;font-size:13px}.pub .tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--soft)}
+td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:14px}
+.ctl{list-style:none;margin:0;padding:0;position:relative}
+.ctl::before{content:"";position:absolute;left:131px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+.ctl>li{display:grid;grid-template-columns:120px 24px minmax(0,1fr);gap:0 0;margin-bottom:18px}
+.ctl .when{text-align:right;padding-right:14px;font-size:14px;font-weight:700;line-height:1.4}.ctl .when small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.ctl .pin{width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--ink);margin:3px 0 0 4px;position:relative;z-index:1}
+.ctl>li:first-child .pin{border-color:var(--brick);background:var(--brick)}
+.ctl .body{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin-left:10px}
+.ctl h3{margin:0;font-size:18px}.ctl .meta{color:var(--mute);font-size:13px;margin:2px 0 8px}.ctl .role{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ctl ul{margin:0;padding-left:18px;font-size:14px}.ctl li li{margin:2px 0}
+.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.skc{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.skc .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}.skc .hd i{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--soft);color:var(--brick)}
+.skc .hd b{font-family:"Schibsted Grotesk",sans-serif}
+.tch{font-size:13px;padding:3px 10px;border-radius:14px;border:1px solid var(--rule);white-space:nowrap}
+.tch.u{border-color:var(--ink);font-weight:500}.tch sup{color:var(--brick);font-weight:700;margin-left:3px}
+.freq{display:grid;gap:6px}.frow{display:grid;grid-template-columns:170px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.frow .tr{height:14px;background:var(--soft);border-radius:2px;overflow:hidden}.frow .fl{height:100%;background:var(--ink)}
+.frow:first-child .fl{background:var(--brick)}.frow .n{text-align:right;font-variant-numeric:tabular-nums}
+.ldg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.ldc{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.ldc .hd{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.ldc .hd i{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--brick);color:#fff;flex:none}
+.ldc h3{margin:0;font-size:17px;line-height:1.35}.ldc .q{color:var(--mute);font-size:14px;margin:2px 0 0}
+.kv{display:grid;gap:10px}.kv div{border-left:3px solid var(--rule);padding-left:10px;font-size:14px}.kv b{display:block;font-size:14px}.kv span{color:var(--mute)}
+.ceg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cer{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}
+.cer.ex{opacity:.55}.cer h3{margin:0 0 4px;font-size:15px;line-height:1.35}.cer .d{font-size:12px;color:var(--mute)}
+.st{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:3px;white-space:nowrap;margin-top:6px}
+.st.ok{background:var(--ink);color:var(--bg)}.st.ex{border:1px solid var(--rule);color:var(--mute)}.st.nx{border:1px solid var(--ink)}
+.vb{height:4px;background:var(--soft);border-radius:2px;margin-top:8px;overflow:hidden}.vb i{display:block;height:100%;background:var(--brick)}
+.edg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.edc{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;display:flex;gap:14px}
+.edc i{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--ink);color:var(--bg);flex:none}
+.edc h3{margin:0 0 4px;font-size:16px}.edc p{margin:0;color:var(--mute);font-size:14px}
+.lng{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.lt{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px;text-align:center}
+.lt .num{font-size:34px;font-weight:800;line-height:1.1;color:var(--brick)}.lt b{display:block;font-size:14px;margin-top:4px}.lt small{color:var(--mute);font-size:12px}
+.ld{color:var(--mute);padding:40px 0;text-align:center}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);margin-top:40px;padding-top:14px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;top:0;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--rule)}
+.who b{font-size:17px}.who span{display:none}
+.tabs{flex-direction:row;overflow-x:auto;order:3;width:100%;scroll-snap-type:x mandatory}.tab{flex:none;min-height:40px;padding:0 12px;font-size:14px;scroll-snap-align:start}.tab svg{display:none}
+.sync{margin:0 0 0 auto}.edg{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}
+.ctl::before{left:7px}.ctl>li{grid-template-columns:24px minmax(0,1fr)}.ctl .when{grid-column:2;text-align:left;padding:0 0 4px 10px}.ctl .pin{grid-row:1;grid-column:1;margin-left:0}.ctl .body{grid-column:2}
+.frow{grid-template-columns:120px minmax(0,1fr) 24px}.mb dl{grid-template-columns:minmax(0,1fr)}.ldg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script data-pf>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="application/json" id="pf-snap">{"rows":[{"name":"[AIA생명] 비즈니스 분석 환경 구축","cat":"프로젝트","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2026-08-19","e":"","tech":["Databricks","Azure DevOps","Terraform","Python","SQL","Azure"],"task":["데이터 파이프라인 설계&구현","CI/CD설계&구현"],"role":["PL","데이터 엔지니어"],"sum":"Databricks ETL 표준 아키텍처 및 CI/CD 아키텍처 설계·구축","url":"","work":"","id":"a0","pub":"## 개요\n- 배경: BI·분석 플랫폼 이원화로 데이터·개발·운영이 중복되고, IT 의존적인 BI 구조로 Self Service·Generative BI 요구에 대응하기 어려움\n- 목적: 플랫폼 이원화 해소 → Databricks + Power BI로 일원화\n- EDW Decommission에 대비해 EDW에만 남은 파이프라인·Mart를 Databricks로 전환\n## 담당 역할\n- ETL 파트 PL\n- 데이터 파이프라인 설계 & 구현\n  - Delta Table 가공·적재, 처리 행수 집계, 실행 로그 적재를 표준화한 공통 모듈 구축\n  - 모든 노트북이 공통 모듈을 통해 DML(INSERT/DELETE/MERGE)과 DDL(TRUNCATE)을 실행하도록 표준화\n- CI/CD 설계 & 구현\n  - Databricks CI/CD 아키텍처 설계·구축\n  - Azure DevOps Repos/Pipelines 기반 DEV → UAT → PROD 배포\n## 주요 수행 내용\n### 데이터 파이프라인 설계 & 구현\n- 적재 패턴 3종(DELETE→INSERT / TRUNCATE→INSERT / MERGE) 지원, 처리 행수는 Delta 트랜잭션 로그에서 집계\n- Job 실행 주체를 Service Principal(Run as)로 통일\n- 모든 노트북이 공통 모듈을 통해 DML(INSERT/DELETE/MERGE)·DDL(TRUNCATE)을 실행하는 표준 처리 체계 확립\n- 실행 이력·처리 건수·에러를 로그 테이블로 추적 가능\n- Job 스케줄을 메타 테이블 기준으로 일괄 관리\n### CI/CD 설계 & 구현\n- Deploy 전 bundle validate로 사전 검증, 서비스 주체(SP, M2M) 인증으로 무인 배포\n- develop 병합부터 PROD 배포까지 승인 게이트를 포함한 자동 배포 흐름 확립\n- 배포 전 자동 검증으로 설정 오류를 사전 차단"},{"name":"[SK 에코플랜트] 데이터 플랫폼 구축","cat":"프로젝트","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2026-07-01","e":"2026-08-14","tech":["Azure","Databricks","DataFactory"],"task":["인프라","거버넌스 설계&구현"],"role":["PL","데이터 엔지니어"],"sum":"AI Ready 데이터 플랫폼 인프라·보안 구축 및 Entra ID 기반 거버넌스 설계","url":"","work":"","id":"a1","pub":"## 개요\n- 배경: 데이터 사일로를 해소하고, AI 활용을 위한 전사 공통 데이터와 거버넌스 기반이 필요\n- 목적: AI Ready를 위한 플랫폼 구축\n## 담당 역할\n- **인프라 (Databricks 환경 구축 & 네트워크 보안)**\n  - dev / prod / sandbox 워크스페이스 생성: VNet Injection, SCC(No Public IP), back-end Private Link\n  - 서버리스 사설 연결(NCC)과 Ingress·Egress 네트워크 정책 구성\n- **거버넌스 설계 & 구현**\n  - Azure Databricks 거버넌스 정책 설계서 작성 (Microsoft Entra ID 기반 Enterprise IAM)\n  - 그룹·서비스 프린시펄, Unity Catalog 권한(Catalog > Schema > Table)·ABAC 마스킹 정책 설계\n  - Cluster Policy / SQL Warehouse 용도별 정책, 비용 산정 및 Tag 기반 비용 배분 기준 수립\n  - 온보딩 / 오프보딩 절차, 그룹별 권한 부여 스크립트 작성\n- **데이터 파이프라인 설계 & 구현**\n  - 메타데이터 기반 ADF 수집 파이프라인 설계·구현 (Azure SQL 메타 테이블·프로시저, ADF Master 파이프라인)\n## 주요 수행 내용\n### 인프라 (Databricks 환경 구축 & 네트워크 보안)\n- 공용 IP 없이 사설 경로로 통신하는 3개 워크스페이스 구축\n- 서버리스 Egress를 허용 목적지로만 제한해 외부 패키지 임의 다운로드 차단 기반 마련\n- Context-based Ingress로 워크스페이스 외부 Public 접근 차단 구성 완료\n### 거버넌스 설계 & 구현\n- Entra ID 그룹을 권한의 단일 원천으로 두고 SCIM / AIM 동기화, 사용자 직접 GRANT 금지\n- 환경별 Workspace·Catalog 분리(Metastore 1개), Prod 테이블 MODIFY는 Service Principal에만 허용\n- 거버넌스 정책 설계서(v1) 작성: 그룹·Workspace·UC·Compute·Job·Volume·비용·AI 기능·운영 기준 정의\n### 데이터 파이프라인 설계 & 구현\n- 공통 Master 파이프라인이 메타에 등록된 수집 대상을 조회해 실행하는 구조 구축\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 거버넌스 |  | 거버넌스 정책 설계서 v1 (설계 원칙 17 · 요구사항 11) | 그룹 기반 권한, Prod 직무 분리, PII 마스킹 기준 마련 |\n| 컴퓨트 · 비용 |  | Cluster Policy 4종 · SQL Warehouse 3종 · 필수 Tag | 용도별 사이즈 표준화, Chargeback 근거 확보 |"},{"name":"Databricks Certified Data Engineer Professional","cat":"자격증","sub":"","co":"","s":"2026-06-05","e":"2028-06-05","tech":["Databricks"],"task":[],"role":[],"sum":"Databricks Certified · ID 184644556","url":"","work":"","id":"a2"},{"name":"Databricks Assistant 활용 ETL 생성 가이드 작성·배포","cat":"사내활동","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2026-02-01","e":"","tech":["Databricks","ADLS Gen2","Delta Lake","Unity Catalog","PySpark"],"task":["가이드 작성"],"role":[],"sum":"Databricks Assistant로 ADLS Gen2 원천 데이터를 Delta Lake 메달리온(Bronze→Silver) ETL 노트북·Job으로 생성하는 가이드 작성, Azure DevOps Wiki 배포","url":"","work":"","id":"a3"},{"name":"[삼성전자] VOC포털 데이터 파이프라인 운영 및 유지보수","cat":"프로젝트","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2026-01-01","e":"2026-06-30","tech":["Microsoft Fabric","DWH/Lakehouse","Azure AI Search","Azure AI Foundry","Azure SQL MI","Python","PySpark","Power BI","Git"],"task":["CI/CD 운영","데이터 파이프라인 설계&구현"],"role":["PL","데이터 엔지니어"],"sum":"VOC 포털 V2V Fabric 10분 배치 파이프라인 운영·장애 복구, 운영 산출물 5종·Fabric CLI 개발 프로세스 수립","url":"","work":"","id":"a4","pub":"## 개요\n- 목적: 웹상의 데이터를 준 실시간(10분)으로 수집해 제품에 대한 시장 위기 반응에 즉각 대응하는 플랫폼을 안정적으로 운영\n## 담당 역할\n- 10분 단위 배치 파이프라인 일일 모니터링(정합성 로그, 실패 이력, CU·스토리지·Spark 사용량)\n- 장애 대응: 개요 파악·Slack 보고 → 원인 분석 → 복구 파이프라인 생성 → 복구 시나리오 실행·검증 → 재발 방지\n- 운영 산출물 5종 작성(일일 모니터링, 장애대응, 신규 개발 프로세스, 시스템/리소스 관리, 메타 데이터 관리·매핑 정의서) 및 운영 인수인계서 작성\n## 주요 수행 내용\n### 운영 체계 표준화 (산출물 5종 · 인수인계)\n- 17개 이상 채널을 10분 단위로 처리하는 준 실시간 플랫폼, 운영 요청 범위에 ‘운영 도큐멘테이션 체계화(인력 이관 용이성 확보)’ 포함\n- CU 알림 체계 설계: Real-Time Hub → Eventstream → Eventhouse(KQL Table CapacityEvents) → KQL Queryset(utilizationPct > 80) → Activator → 이메일/Teams (추후 반영)\n### 장애 복구 (2026-04 \\~ 06, 4건)\n- 4건 모두 데이터 BackFill 대응, Capacity 알림 임계값 설정·소스파일 단일화(xml → parquet) 등 재발 방지 조치\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 운영 문서 | 체계화 필요 | 운영 산출물 5종 + 인수인계서 | 인력 이관 용이성 확보 |\n| 배포 방식 | Fabric Deploy Pipeline | Fabric CLI - GitHub | 브랜치 기반 형상관리 |\n| 장애 복구 | - | 4건 BackFill 완료 | 데이터 유실 방지 |"},{"name":"Engineer 파트 리더","cat":"사내활동","sub":"","co":"인포유앤컴퍼니","s":"2026-01-01","e":"","tech":[],"task":["리딩"],"role":[],"sum":"Engineering 파트 리더로 신규 입사자 면접(1차 14명)·온보딩 담당, Wiki 구축·Skill-Cross(Databricks Hands On)·멘토링(5쌍) 운영으로 팀 지식 공유 체계 마련","url":"","work":"","id":"a5"},{"name":"[HL디앤아이한라] RAG 구현","cat":"PoC","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2025-12-01","e":"2025-12-01","tech":["Azure","Databricks","Unity Catalog","Delta Lake","Databricks Vector Search","Databricks Apps","Streamlit","MLflow","Azure OpenAI","Azure Document Intelligence","LLM(Claude)","Agent Bricks","ADLS Gen2","Azure DevOps","Python"],"task":["거버넌스 설계&구현","Apps 설계&개발"],"role":["PL","데이터 엔지니어"],"sum":"품질 시공 지침서 20본 기반 Databricks RAG 챗봇 단독 구축·데모 및 후속 견적","url":"","work":"","id":"a6","pub":"## 개요\n- 목적: Databricks 기반 RAG 챗봇으로 지침서 질의응답 제공 (데모 시연이 아닌 **사용자가 직접 사용**하는 챗봇)\n## 담당 역할\n- 문서 전처리: OCR(Document Intelligence Layout) → 마크다운 헤더 기준 섹션 분할, 표 처리, 메타데이터(페이지·rev·파일 버전), PDF 이미지 추출\n- 검색·답변 로직: Query Rewrite, 얕은 검색 기반 파일 분류, Hybrid + Rerank, LLM 인스트럭션, 출처·이미지 표시\n- Streamlit 챗봇 앱 개발·배포 (Databricks Apps)\n- MLflow Evaluation 구현, 임베딩 모델 비교 테스트\n- 권한 설계: Service Principal, Apps·Jobs 권한, 사용자 권한 그룹\n## 주요 수행 내용\n### 문서 전처리·청킹 최적화\n- 마크다운 헤더 기준 섹션 분할, 표-섹션 관계 정의, 섹션명을 검색 키워드로 활용 (Chunk Size 최적화, 12/9\\~17)\n- 동일 파일명 재업로드 시 MERGE INTO 처리, 신규 업로드 시 다른 파일 청크가 삭제되지 않도록 수정\n- 20개 문서 청킹·벡터 생성 완료(12/16)\n### 검색·답변 품질 개선\n- 얕은 검색 추가: 질문에 맞는 file\\_name을 먼저 추출해 관련 없는 문서 제외 (사용자 파일 선택 기능도 구현)\n- Query Rewrite: 자연어 질문을 문서 검색에 최적화된 쿼리로 재작성(한국어 표현 영어 병기)\n- Rerank TopK=8 (하나의 페이지에서 유사도·빈도 높은 내용을 참조하도록 후보군 확대)\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 대상 문서 | - | 지침서 20본(770p) 인덱싱 | 현업이 직접 질의 가능한 챗봇 제공 |\n| 고객 데모 | - | 12/18\\~19 사용자 직접 조작 | 후속 과제(Case 1\\~4) 견적으로 연결 |"},{"name":"Databricks Certified Generative AI Engineer Associate","cat":"자격증","sub":"","co":"","s":"2025-11-27","e":"2027-11-27","tech":["Databricks"],"task":[],"role":[],"sum":"Databricks Certified · ID 167777430","url":"","work":"","id":"a7"},{"name":"[삼성물산] Databricks 데이터플랫폼 검증 PoC","cat":"PoC","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2025-11-01","e":"2025-12-01","tech":["Azure","Databricks","Unity Catalog","Delta Lake","MLflow","AI/BI Genie","Agent Bricks","Databricks Vector Search","Python","SQL"],"task":["기능검증","문서작업","Apps 설계&개발"],"role":["PL","데이터 엔지니어"],"sum":"Databricks 데이터플랫폼·AI 요구사항 기능 검증 및 Agent Demo(Genie + 지식 어시스턴트) 단독 수행","url":"","work":"","id":"a8","pub":"## 개요\n- 배경: 고객사가 데이터플랫폼 도입을 위해 플랫폼·AI 요구사항 기준으로 Databricks 기능 검증 요청 (Microsoft x Databricks x IN4U)\n- 목적: 철근 시황 예측 시나리오를 통해 내·외부 데이터 수집·정제·통합 → ML 예측 → RAG/LLM → 대화형 인터페이스(Genie)까지 AI를 빠르고 쉽게 결합할 수 있는 데이터플랫폼인지 검증\n- 범위: 요구사항 조견표(데이터플랫폼 59항목 + AI(RAG+LLM) 38항목) 기능 검증, 사전기술검증 문서, Agent Demo(Genie Space + 지식 어시스턴트 + 다중 에이전트 감독자)\n## 담당 역할\n- 검증 시나리오·아키텍처 설계 (제안 아키텍처 상세 – Azure Databricks)\n- 리소스 생성 및 환경 구성, 기능별 검증 개발·테스트\n- 요구사항 조견표 항목별 기능 검증 및 사전기술검증 문서(PPT) 작성\n- Agent Demo 구현: 테스트 데이터셋 설계, Genie Space·지식 어시스턴트·다중 에이전트 감독자 구성\n- 설계·개발·기능검증·문서작업 전 과정 단독 수행\n## 주요 수행 내용\n### 요구사항 기능 검증\n- 고객사가 플랫폼 선정을 위해 데이터플랫폼·AI 요구사항 총 97개 항목을 제시\n- 조견표의 ‘POC 확인(문서)’ 표시 항목 — 데이터플랫폼 30개, AI 14개 — 검증 문서화\n### Agent Demo – Genie + 지식 어시스턴트 다중 에이전트\n- 정형(발주 이력) + 비정형(입찰안내서) 데이터를 동시에 활용하는 대화형 챗봇 데모\n- No Code/Low Code 멀티 에이전트 구성 가능성 확인\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 요구사항 검증 | 97개 요구사항 | 조견표·사전기술검증 문서 작성 | 플랫폼 선정 근거 제공 |\n| 멀티 에이전트 | - | Genie + 지식 어시스턴트 감독자 데모 | 정형·비정형 통합 질의 시연 |"},{"name":"Fabric Data Engineer Associate","cat":"자격증","sub":"","co":"","s":"2025-09-20","e":"2027-09-21","tech":["Microsoft Fabric","Azure"],"task":[],"role":[],"sum":"Microsoft Certified","url":"","work":"","id":"a9"},{"name":"[삼성물산] ADB RAG","cat":"PoC","sub":"데이터 플랫폼","co":"인포유앤컴퍼니","s":"2025-09-01","e":"2025-10-01","tech":["Azure","Databricks","Unity Catalog","Delta Lake","Databricks Vector Search","Databricks Apps","Streamlit","Azure OpenAI","Azure Document Intelligence","LLM(Claude)","Agent Bricks","Python"],"task":["데모영상 제작","Apps 설계&개발"],"role":["PL","데이터 엔지니어"],"sum":"Databricks RAG 데모(OCR→Vector Search→Apps) 구현·데모 영상 제작 및 Databricks 교육","url":"","work":"","id":"a10","pub":"## 개요\n- 배경: 고객사가 Databricks 기반 RAG 구축을 검토. Databricks vs Dataiku 비교 자료를 작성해 Databricks 채택 근거(엔드투엔드 통합, 비용·관리 효율, 확장성, UC 거버넌스, MLflow 기반 LLMOps)를 정리\n- 목적: Databricks 위에서 PDF 문서 기반 RAG 전 과정(OCR → 인덱싱 → 질의 → 앱 배포)을 구현하고 데모 영상으로 시연. 이후 고객사 대상 Databricks 교육 진행\n## 담당 역할\n- RAG 앱 소스 세팅·개선 (답변 끊김 현상 개선 등)\n- 교육 준비: 강의 Agenda 구성, 교육용 계정(15개)·워크스페이스 구성, 비용 확인\n## 주요 수행 내용\n### Databricks RAG 파이프라인 구현\n- OCR(Document Intelligence)로 텍스트 추출 → 전처리 → 문서 제목·페이지·청크 텍스트 메타데이터와 함께 Delta 테이블 저장\n- 한국어 PDF에 맞는 외부 임베딩 엔드포인트(Azure OpenAI text-embedding-3-small) 등록, Vector Search 인덱스를 Delta Sync 모드로 생성(관리 포인트 축소)\n- Databricks Apps(Streamlit 템플릿)로 업로드 → 파싱 → 인덱싱 → 질의 앱 배포, 볼륨 업로드 시 File Arrival Trigger로 Job 자동 실행\n- 문서에 없는 내용은 \"해당 자료에는 존재하지 않습니다\"로 답변해 Hallucination 방지\n- 업로드 → 질의까지 Databricks Apps 하나로 시연 가능한 데모 완성\n### 데모 영상 제작\n- 약 7분(7:01) 데모 영상 완성\n### Databricks 교육\n- 2025-10-29 교육 진행\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| RAG 데모 | - | OCR → Vector Search → Apps 데모 완성 | Databricks 단일 플랫폼 RAG 구현 가능성 제시 |\n| 데모 영상 | - | 약 7분 영상, 로고·자막 버전 3종 | 고객사 전달용 자료 확보 |\n| 교육 | - | Overview·RAG 교육 진행(10/29) | 고객사 Databricks 이해도 제고 |"},{"name":"[KT] 인포매티카 쿼리 분석 PoC","cat":"PoC","sub":"데이터 분석","co":"인포유앤컴퍼니","s":"2025-08-01","e":"2025-08-31","tech":["SQL"],"task":["모델링"],"role":["데이터 엔지니어"],"sum":"인포매티카 쿼리 실행 로그 374,317건을 분석해 테이블·컨럼·쿼리 사용 빈도 및 패턴 도출","url":"","work":"","id":"a11","pub":"## 개요\n- 범위: insert문 분석(2025-08-19 제출), select문 분석(2025-08-26 제출)\n- 데이터 규모: 원본 문장 374,317건 → 대상 select문 151,218건 / insert문 47,040건\n## 담당 역할\n- 쿼리 로그 전처리·분석 테이블 모델링 및 사용 빈도 추출(SQL)"},{"name":"JPT 905점","cat":"어학","sub":"","co":"","s":"2025-06-01","e":"","tech":[],"task":[],"role":[],"sum":"일본어","url":"","work":"","id":"a12"},{"name":"DP-600 : Fabric Analytics Engineer Associate","cat":"자격증","sub":"","co":"","s":"2024-12-01","e":"2027-12-01","tech":["Microsoft Fabric","Azure"],"task":[],"role":[],"sum":"Microsoft Certified","url":"","work":"","id":"a13"},{"name":"Databricks Certified Data Engineer Associate","cat":"자격증","sub":"","co":"","s":"2023-11-03","e":"2025-11-03","tech":["Databricks"],"task":[],"role":[],"sum":"Databricks Certified · ID 86209413","url":"","work":"","id":"a14"},{"name":"DP-203 : Azure Data Engineer Associate","cat":"자격증","sub":"","co":"","s":"2023-03-17","e":"2026-03-17","tech":["Azure","Azure Synapse Analytics"],"task":[],"role":[],"sum":"Microsoft Certified","url":"","work":"","id":"a15"},{"name":"[TOYO TIRES] 데이터 분석 플랫폼 구축","cat":"프로젝트","sub":"데이터 플랫폼","co":"Avanade","s":"2023-03-01","e":"2025-05-31","tech":["Azure Synapse Analytics","ADLS Gen2","Delta Lake","Power BI","Azure DevOps","MS SQL","Python(PySpark)","Git"],"task":["모델링","CI/CD 운영","개발팀 리딩","데이터 파이프라인 설계&구현"],"role":["데이터 엔지니어"],"sum":"전사적 데이터 분석 및 활용을 위한 데이터 분석 플랫폼(Azure) 구축\n\n- 데이터 처리 표준화 및 최적화, ETL 파이프라인 설계 및 구축, CI/CD운영","url":"","work":"","id":"a16","pub":"## 개요\n- 배경: 글로벌·전영역 데이터 드리븐 경영 실현을 위한 전사 데이터 분석 기반 필요\n- 목적: 각 시스템 데이터를 하나로 집약하는 통합 데이터 플랫폼 구축 및 시스템 간 데이터 허브 역할\n- 범위: Azure Synapse Analytics 기반 모던 DWH(Delta Lake) 설계·구축, ETL 파이프라인(설계\\~개발\\~테스트\\~릴리즈\\~운영), CI/CD 자동화\n## 담당 역할\n- Azure Synapse Analytics(전용 SQL풀) 기반 모던 DWH 설계 (Delta Lake 활용)\n- ETL 데이터 레이어 3단(Raw / Foundation / Data Mart) 설계 및 공통 처리 패턴화\n- 명명규칙·운영 로그·재시도 처리 등 공통 설계서 수립, 공통 모듈 기반 개발 가이드라인 수립\n- Azure DevOps 기반 CI/CD 파이프라인 구축·운영 (ARM Template, 환경별 파라미터 Override)\n- 개발팀 개발 지시·리뷰, 주니어 멤버 업무 분해 및 기술 멘토링\n## 주요 수행 내용\n### ETL 파이프라인 표준화\n- 3단 데이터 레이어 설계, 로그 통지·에러 처리·재시도 공통화, 데이터 가공·인터페이스 처리 템플릿화, 명명규칙 수립\n- 월평균 9억 건 이상 처리 ETL 파이프라인 구축, 개발 효율성 3배 향상\n### CI/CD 파이프라인 구축·운영\n- Synapse Publish ARM Template → Build Pipeline 아티팩트 생성 → Release Pipeline 배포, 환경별 파라미터 Override\n- 배포 일관성 및 안정성 확보\n### 개발 품질·생산성 개선\n- 문서 병합 자동화 도구 개발: 2,000건 이상 설계서 통합\n- 버그 분석 및 전 기능 1,000여 개 대상 영향 범위 파악·선제적 수정\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 개발 효율성 | - | 공통 모듈 기반 개발 가이드라인 | 3배 향상 |\n| 파이프라인 오류 발생률 | - | 개발 지시·리뷰 | 50% 감소 |\n| 설계서 통합 업무 | 수작업 | 문서 병합 자동화 도구(2,000건+) | 연간 500시간 절감 |\n| 주니어 단독 처리 기능 수 | - | 업무 분해·기술 멘토링 | 2배 이상 향상 |"},{"name":"DP-900 : Azure Data Fundamentals","cat":"자격증","sub":"","co":"","s":"2023-02-16","e":"","tech":["Azure","Azure Synapse Analytics"],"task":[],"role":[],"sum":"Microsoft Certified","url":"","work":"","id":"a17"},{"name":"TOEIC 880점","cat":"어학","sub":"","co":"","s":"2022-06-01","e":"","tech":[],"task":[],"role":[],"sum":"영어","url":"","work":"","id":"a18"},{"name":"AZ-900 : Azure Fundamentals","cat":"자격증","sub":"","co":"","s":"2022-04-22","e":"","tech":["Azure"],"task":[],"role":[],"sum":"Microsoft Certified","url":"","work":"","id":"a19"},{"name":"[NTT Docomo] 고객 여정 분석 (Customer Journey)","cat":"프로젝트","sub":"데이터 분석","co":"AKKODis","s":"2020-09-01","e":"2023-01-31","tech":["GCP","BigQuery","GCS","GKE","Python","Shell Script","Looker Studio","Cloud DLP","SQL","Git","Backlog"],"task":["모델링","시각화","데이터 파이프라인 설계&구현"],"role":["데이터 엔지니어"],"sum":"KPI도출 및 트렌드 분석을 위한 데이터 분석 플랫폼(GCP) 구축\n\n- 데이터 마트 설계 및 구축, Looker Studio 대시보드 구현, Cloud DLP 실행 환경 구축 및 모니터링","url":"","work":"","id":"a20","pub":"## 개요\n- 배경: 웹사이트 이용 비율 향상을 위해 고객이 웹사이트로 지정 업무를 수행하기까지의 행동 과정 모니터링 필요\n- 목적: 통신 캐리어 고객 행동 데이터를 추출·가공해 GCP 기반 고객 여정(Customer Journey) 분석, KPI 도출·모니터링\n- 범위: 데이터 파이프라인·자동화, BigQuery 데이터 마트, Looker Studio 대시보드, Cloud DLP 개인정보 검출·마스킹, IAM 권한 관리 (Agile: 설계·프로그래밍·테스트·도입·운영보수)\n## 담당 역할\n- AWS S3 → GCS → BigQuery → Looker Studio 엔드투엔드 데이터 파이프라인 구축\n- Python/Shell Script(GKE) 기반 데이터 관리 자동화 스크립트 작성\n- BigQuery 데이터 마트 설계(PARTITION BY · CLUSTER BY, CTAS), DFD·데이터 마트 설계서 작성\n- Looker Studio 분석·데이터 관리 대시보드 구현·운영\n- Cloud DLP 실행 환경 구축 및 주기적 점검 체계 마련\n- IAM 사용자 권한 관리\n## 주요 수행 내용\n### 데이터 마트 구축 및 KPI 도출\n- 요구사항 정의 → DFD 작성 → ETL 파이프라인 설계 → 파티셔닝/클러스터링 → BI 연계, 샘플링 쿼리로 대시보드 값 검증\n- KPI(페이지 방문자수, 체류시간, 업무 도달률, 이탈률) 모니터링 체계 구축\n### Cloud DLP 개인정보 검출 체계\n- Cloud DLP 실행 환경 구축, 검출 결과 json을 정형화해 대시보드 연계, 주기적 점검 체계 마련\n- 장애 탐지 시간 80% 이상 단축\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 장애 탐지 시간 | - | Cloud DLP 주기 점검 체계 | 80% 이상 단축 |\n| KPI 모니터링 | - | Looker Studio 대시보드 | 데이터 품질 모니터링 체계 확립 |"},{"name":"데이터 사이언스 연수","cat":"교육","sub":"데이터 분석","co":"AKKODis","s":"2020-03-01","e":"2020-06-30","tech":["Python","SQL"],"task":[],"role":[],"sum":"통계·머신러닝·Deep Learning 기초 학습 및 SNS 데이터 기반 브랜드 키워드 분석 PBL 수행","url":"","work":"","id":"a21"},{"name":"[NTT Communications] 회계시스템 그룹 재편 대응","cat":"프로젝트","sub":"운영보수","co":"AKKODis","s":"2019-10-01","e":"2020-02-29","tech":["회계시스템","요건기술서 작성"],"task":["설계","문서작업","시스템 운영"],"role":["시스템 엔지니어"],"sum":"사내 그룹 재편에 따른 회계시스템 변경 사항 요건정의(요건기술서 작성) 및 회계시스템 운영·사용자 문의 대응","url":"","work":"","id":"a22","pub":"## 개요\n- 배경: 사내 그룹 재편성에 따른 회계시스템 대응 필요\n- 목적: 조직 변경으로 바뀌는 회계 처리 사항을 요건으로 정의하고 시스템에 반영\n- 범위: 요건정의, 운영보수\n## 담당 역할\n- 회계시스템 운영 및 사용자 문의 일상 대응\n- 그룹 재편에 따른 회계시스템 요건기술서 작성"},{"name":"[TOPPAN] 채무관리시스템 운영","cat":"프로젝트","sub":"운영보수","co":"HOPES","s":"2019-03-01","e":"2019-07-31","tech":["Oracle EBS","Oracle SQL","Java","PL/SQL"],"task":["시스템 운영"],"role":["시스템 엔지니어"],"sum":"채무관리 시스템(Oracle e-Business Suite) 운영\n\n- 시스템 운영 가이드라인 수립, 정기 운영 작업 수행, 유저 문의 대응","url":"","work":"","id":"a23","pub":"## 개요\n- 배경: Oracle EBS 중심 채무관리시스템의 운영 작업 중 미문서화된 작업 존재\n- 목적: 채무관리시스템 안정 운영 및 운영 체계화\n- 범위: 운영 수순서 작성, 정기 운영 작업(월마감, 지급처리 등), 시스템 모니터링, 사용자 문의 대응\n## 담당 역할\n- 미문서화 운영 작업 수순서 작성 및 OJT를 통한 안정 운영 정착\n- 정기 운영 작업 실시(월마감, 지급처리 등) 및 사용자 문의 대응\n- 개발 멤버에 업무 내용 전개, 개발·운영 팀 간 커뮤니케이션 조율\n## 성과\n| 항목 | Before | After | 효과 |\n| --- | --- | --- | --- |\n| 운영 작업 문서 | 미문서화 | 운영 수순서 작성 + OJT | 안정 운영 정착 |"},{"name":"[TOYOTA] SCM시스템 재구축","cat":"프로젝트","sub":"ERP","co":"HOPES","s":"2018-08-01","e":"2019-02-28","tech":["Oracle EBS","Oracle","Oracle SQL","PL/SQL","Java","Java FX"],"task":["설계","개발"],"role":["시스템 엔지니어"],"sum":"재고 시스템(Oracle e-Business Suite) 재구축 — 신규 사양 기본·상세설계, 프로그래밍, 도입 및 UAT 버그 수정·품질 개선 (개발 인원 10명)","url":"","work":"","id":"a24","pub":"## 개요\n- 배경: SCM 재구축 (Oracle EBS로 리플레이스)\n- 목적: Oracle EBS와 애드온으로 구성된 재고 시스템(SCM) 구축 및 도입\n- 범위: 유저 요청 신규 사양 개발(기본설계 → 상세설계 → 프로그래밍 → 테스트 → 도입), 프로그램 결함 개수\n## 담당 역할\n- 신규 사양 개발: 기본설계서·상세설계서 작성, 프로그래밍, 테스트, 도입 (풀사이클)\n- 유저 요청 기반 신규 기능 요구사항 분석 및 추가 개발\n- UAT 중 발견된 결함 원인 조사 및 버그 수정·품질 개선"},{"name":"[MARUHA NICHIRO] ERP 시스템 Windows 10 마이그레이션","cat":"프로젝트","sub":"ERP","co":"HOPES","s":"2018-05-01","e":"2018-07-31","tech":["MC Frame","ERP"],"task":["테스트"],"role":["시스템 엔지니어"],"sum":"ERP 시스템 Windows 7 → Windows 10 마이그레이션 단계에서 MC Frame 화면 동작 단위 테스트 설계·수행 및 결과 문서화","url":"","work":"","id":"a25","pub":"## 개요\n- 배경: ERP 시스템을 Windows 7에서 Windows 10으로 마이그레이션\n- 목적: 마이그레이션 후 기존 ERP 기능의 정합성 검증\n- 범위: MC Frame 기반 화면 동작 단위 테스트\n## 담당 역할\n- MC Frame 기반 ERP 화면 단위 테스트 설계 및 수행\n- 테스트 결과 문서화 및 이슈 보고"},{"name":"JLPT N1 (PASS)","cat":"어학","sub":"","co":"","s":"2016-12-01","e":"","tech":[],"task":[],"role":[],"sum":"일본어","url":"","work":"","id":"a26"}],"page":{"headline":"클라우드 데이터 플랫폼을 설계하고 안정적으로 운영하는 데이터 엔지니어, 윤동민입니다.","email":"dongmin.yun.8972@gmail.com","li":{"t":"yundongmin","u":"https://www.linkedin.com/in/yundongmin/"},"intro":"Azure, GCP 등 클라우드 기반의 데이터 레이크 및 데이터 웨어하우스 구조 설계와 대규모 파이프라인 구축 경험을 바탕으로, 데이터를 통한 비즈니스 가치 창출과 업무 프로세스 혁신을 지원해온 데이터 엔지니어","strengths":[{"k":"Platform Engineering","v":"다양한 시스템과 연계되는 고가용성 데이터 분석 플랫폼 구축 및 안정적 운영."},{"k":"Data Processing","v":"Python 및 SQL 기반의 정교한 ETL 로직 설계로 데이터 정합성 및 처리 속도 향상."},{"k":"Data Infrastructure","v":"비즈니스 요구사항에 최적화된 데이터 레이크, 웨어하우스 및 레이크 하우스 아키텍처 설계."},{"k":"Data Democratization","v":"효율적인 데이터 마트 구축 및 시각화 대시보드 구현을 통한 전사 데이터 활용성 극대화."},{"k":"Global Collaboration & Documentation","v":"다국적 환경에서의 기술 협업 및 체계적인 문서화를 통한 개발&운영 효율성 제고."}],"career":[["2025-08 \\~ 현재","\u003cb>인포유앤컴퍼니\u003c/b>\u003cbr />\u003cspan color=\"gray\">IT서비스(Data Platform 구축·생성형 AI·AI 에이전트) / 2019년 2월 설립 / 종업원 79명\u003c/span>","Engineer 파트 리더\u003cbr />데이터 엔지니어","• Databricks 기반 AI Ready 데이터 플랫폼 인프라·보안 구축 및 Entra ID 기반 거버넌스 설계\u003cbr />  • Databricks ETL 표준 아키텍처 및 CI/CD 아키텍처 설계·구축\u003cbr />  • Microsoft Fabric 준실시간(10분) 배치 파이프라인 운영·장애 복구\u003cbr />  • Databricks RAG·Genie 등 GenAI PoC 및 데모 수행\u003cbr />  • Engineer 파트 리더 (사내 지식 공유·멘토링 체계 구축)"],["2023-02 \\~ 2025-05","\u003cb>Avanade\u003c/b>\u003cbr />\u003cspan color=\"gray\">IT컨설팅 / 당기순이익 255억원(27.3억엔) / 종업원 1,648명(글로벌 60,000명)\u003c/span>","Data & AI · 대리\u003cbr />데이터 엔지니어","• Azure기반 데이터 파이프라인 설계·구축\u003cbr />  • 데이터 레이크 및 데이터 웨어하우스 아키텍쳐 설계·구현\u003cbr />  • SQL, Python으로 다양한 형태의 데이터 처리 로직 설계·구현\u003cbr />  • 데이터 마트 설계를 통해 Power BI 기반 데이터 시각화 및 분석 환경 구축을 지원"],["2019-09 \\~ 2023-01","\u003cb>AKKODiS Consulting\u003c/b>\u003cbr />\u003cspan color=\"gray\">IT서비스·컨설팅 / 매출액 7,173억원(766.7억엔) / 종업원 9,367명\u003c/span>","Platform Business사업본부 · 사원\u003cbr />데이터 엔지니어","• GCP 기반 데이터 분석 플랫폼 구축\u003cbr />  • 데이터 마트 설계 및 구축\u003cbr />  • Looker Studio 대시보드 구현 / 데이터 가시화\u003cbr />  • Cloud DLP 실행 환경 구축 및 주기적 데이터 모니터링"],["2018-05 \\~ 2019-07","\u003cb>HOPES Corporation\u003c/b>\u003cbr />\u003cspan color=\"gray\">소프트웨어 개발 / 매출액 698억원(74.6억엔) / 종업원 772명\u003c/span>","Solution 사업부 · 사원\u003cbr />시스템 엔지니어","• 기업 ERP(Oracle e-Business Suite)시스템 도입에 따른 개발 및 운영"]],"skills":[["Cloud · Platform","Azure, Databricks, Unity Catalog, Microsoft Fabric, Azure Synapse Analytics, GCP"],["Data Engineering","Python, PySpark, SQL, Data Factory, ADLS Gen2, Delta Lake, DWH/Lakehouse, BigQuery, GCS"],["AI · GenAI","Databricks Vector Search, Databricks Apps, Azure OpenAI, Azure Document Intelligence"],["DevOps · IaC","Azure DevOps, Azure Pipelines, Repos, Github, Bitbucket"],["BI · 거버넌스","Power BI, Looker Studio, Cloud DLP, Unity Catalog"]],"edu":[["학력","동아대학교(4년제) 일본학전공 졸업 · 학점 3.55/4.5","2011-03 \\~ 2018-02"],["어학","JLPT N1 PASS (일본어)","2016-12"],["어학","JPT 905점 (일본어)","2025-06"],["어학","TOEIC 880점 (영어)","2022-06"]],"certLinks":{"databricks certified data engineer professional":"https://credentials.databricks.com/2391c082-0838-4519-80d3-c03ba760ca9b#acc.fkelzi6G","databricks certified generative ai engineer associate":"https://credentials.databricks.com/70c30ea1-d650-47c8-a3a7-e2e9efbb47f8","fabric data engineer associate":"https://learn.microsoft.com/en-us/users/57308581/credentials/ad240b7bd613c62b?ref=https%3A%2F%2Fwww.linkedin.com%2F","dp-600 : fabric analytics engineer associate":"https://learn.microsoft.com/en-us/users/57308581/credentials/certification/fabric-analytics-engineer-associate?tab=credentials-tab","databricks certified data engineer associate":"https://credentials.databricks.com/d07369a7-5d98-48a0-93da-6a3b7927b958#acc.UjkgZyPO","dp-203 : azure data engineer associate":"https://www.credly.com/badges/4e2a1049-8c31-4818-bc6c-3bf4753be0bb/linked_in_profile","dp-900 : azure data fundamentals":"https://www.credly.com/badges/80a979dd-5c4d-4e19-9815-c442cd2a9037/linked_in_profile","az-900 : azure fundamentals":"https://learn.microsoft.com/en-us/users/57308581/credentials/certification/azure-fundamentals?tab=credentials-tab"},"lead":[{"h":"Engineering 파트 리더 (인포유앤컴퍼니, 2026-01 ~) — \"지식 공유와 동기부여가 선순환되는 DA 생태계 구축\"","b":["Wiki 구축 및 상시화: 플랫폼 선정·구축, 목차 지정 / Azure DevOps 협업&공유 스페이스 구축, 기술문서 9건 공유(위키 가이드 1 / Databricks 2 / Fabric 4 / 에러 사전 2)","Skill-Cross: Databricks Hands On 진행 — 형상관리(ADO-Repos/git), 데이터 수집·정제, 파이프라인 구현(실행 주기·에러 알림·리커버리), 운영 고려(감사 컬럼·재실행), 대시보드","멘토링 시스템 도입: 멘토-멘티 5쌍 운영(1쌍 완료 2026-01~03, 4쌍 진행중) — 비대면 상시교류, 대면 석식, 결과 보고서","사이드 프로젝트: 매니저+엔지니어 단위 Databricks·Fabric 주제 PoC 기획 (Q2 아이디어 수집 → Q4 사업 제안 패키지화)"]},{"h":"Databricks Assistant 활용 ETL 생성 가이드 작성·배포 (2026-02)","b":["Assistant 프롬프트로 ADLS → Delta Lake 메달리온(Bronze→Silver) ETL 노트북·Job 생성 절차 표준화, Azure DevOps Wiki 배포 및 팀원 실습"]}]},"at":"2026-11-29T01:58:41.723Z"}</script>
+</head>
+<body>
+<div class="app" data-pf>
+<aside class="side">
+  <div class="who"><b id="sideName">Portfolio</b><span>Data Engineer</span></div>
+  <nav class="tabs" role="tablist" aria-label="섹션" id="tabs"></nav>
+  
+</aside>
+<main>
+
+<section class="view hero" id="v-overview" role="tabpanel">
+  <h1 id="headline">포트폴리오</h1>
+  <p class="lead" id="intro"></p>
+  <div class="contact" id="contact"></div>
+  <div class="kpis">
+    <div class="kpi"><i data-ic="clock"></i><div><div class="num" id="kCareer">–</div><small>총 경력</small></div></div>
+    <div class="kpi"><i data-ic="grid"></i><div><div class="num" id="kProj">–</div><small>프로젝트</small></div></div>
+    <div class="kpi"><i data-ic="flask"></i><div><div class="num" id="kPoc">–</div><small>PoC · 리서치</small></div></div>
+    <div class="kpi"><i data-ic="badge"></i><div><div class="num" id="kCert">–</div><small>유효 자격증</small></div></div>
+  </div>
+  <div class="card-p">
+    <p class="h3">경력 타임라인</p>
+    <div class="legend"><span><i style="background:var(--bar)"></i>프로젝트</span><span><i style="background:var(--brick)"></i>PoC</span><span><i style="border:1.5px solid var(--mute)"></i>교육</span><span>◆ 자격증 취득</span></div>
+    <div class="fig" id="tl"><svg id="tlSvg" role="img" aria-label="회사별 경력 타임라인"></svg></div>
+  </div>
+  <div class="strengths" id="strengths"></div>
+</section>
+
+<section class="view" id="v-projects" role="tabpanel" hidden>
+  <h2>프로젝트 · PoC</h2><p class="sub" id="projSub">카드를 누르면 상세 내용을 볼 수 있습니다.</p>
+  <div class="tools">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" type="button" data-f="프로젝트" aria-pressed="false">프로젝트</button>
+    <button class="chip" type="button" data-f="PoC" aria-pressed="false">PoC</button>
+    <select id="co" aria-label="회사"><option value="">모든 회사</option></select>
+    <input type="search" id="q" placeholder="활동명·기술 검색" aria-label="검색">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="cards" id="cards"><div class="ld">Notion에서 불러오는 중…</div></div>
+</section>
+
+<section class="view" id="v-career" role="tabpanel" hidden>
+  <h2>경력</h2><p class="sub" id="careerSub"></p>
+  <ol class="ctl" id="ctl"></ol>
+</section>
+
+<section class="view" id="v-skills" role="tabpanel" hidden>
+  <h2>기술</h2><p class="sub">분야별 보유 기술 · 진하게 표시된 기술은 프로젝트·PoC에서 사용 (숫자 = 사용 건수)</p>
+  <div class="skg" id="skg"></div>
+  <div class="card-p" style="margin-top:16px"><p class="h3">프로젝트·PoC 기술 사용 빈도 Top 12</p><div class="freq" id="freq"></div></div>
+</section>
+
+<section class="view" id="v-leadership" role="tabpanel" hidden>
+  <h2>리더십 · 사내활동</h2><p class="sub">&nbsp;</p>
+  <div class="ldg" id="ldg"></div>
+</section>
+
+<section class="view" id="v-certs" role="tabpanel" hidden>
+  <h2>자격증</h2><p class="sub" id="certSub"></p>
+  <div class="ceg" id="ceg"></div>
+</section>
+
+<section class="view" id="v-edu" role="tabpanel" hidden>
+  <h2>학력 · 교육 · 어학</h2><p class="sub">&nbsp;</p>
+  <div class="edg" id="edg"></div>
+  <div class="lng" id="lng"></div>
+</section>
+
+
+</main>
+</div>
+<div class="modal" id="pm" hidden data-pf><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pmTitle"><div id="pmBody"></div><button class="x" id="pmX" type="button" aria-label="닫기"></button></div></div>
+
+<script data-pf>
+{
+const PAGE_ID='34df0bbcfe0d80bfb625c0d367a7a634';
+const DS='collection://34df0bbc-fe0d-8169-a05e-000b5882fad0';
+const ROWS_IN={data:{mode:'rows',data_source_url:DS,limit:100,sort:[{property:'시작일',direction:'descending'}]}};
+const PAGE_IN={id:PAGE_ID};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ent=s=>s.replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+const clean=s=>ent(String(s??'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/\[([^\]]*)\]\((https?:[^)]+)\)/g,'$1').replace(/\\([\[\]~|*_#`\\\-()])/g,'$1')).replace(/[ \t]+/g,' ').trim();
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const arr=v=>{if(Array.isArray(v))return v;try{const a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const ym=d=>d?d.slice(0,7):'';
+const mon=d=>{const m=/(\d{4})-(\d{2})/.exec(d||'');return m?(+m[1])*12+(+m[2]-1):null};
+const now=new Date(),NOWM=now.getFullYear()*12+now.getMonth(),TODAY=now.toISOString().slice(0,10);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const SNAP=(()=>{const el=document.getElementById('pf-snap');if(!el)return null;try{return JSON.parse(el.textContent)}catch(e){return null}})();
+let rows=null,page=null,filter='all';const pubs={};
+function extractPublic(p){const o=asObj(p),t=String(o.text||'');const body=t.split('<content>')[1]||t;const k='# 🌐 공개용';const i=body.indexOf(k);if(i<0)return '';
+  const rest=body.slice(i+k.length);const e=rest.search(/\n---\n/);return (e>=0?rest.slice(0,e):rest.split(/\n# /)[0]).replace(/<\/content>[\s\S]*$/,'').trim()}
+function inl(x){x=String(x).replace(/<\/?b>/g,'**').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\\([\[\]~|*_#`\\\-()])/g,'$1');return esc(ent(x)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function md(src){if(!src)return '';const L=src.split('\n');let h='',st=[],tb=null;
+  const closeL=d=>{while(st.length>d){h+='</li></ul>';st.pop()}};
+  const flushT=()=>{if(!tb)return;const [hd,...bd]=tb;h+='<div class="tw"><table class="stack"><thead><tr>'+hd.map(c=>`<th>${inl(c)}</th>`).join('')+'</tr></thead><tbody>'+bd.map(r=>'<tr>'+r.map(c=>`<td>${inl(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';tb=null};
+  for(let i=0;i<L.length;i++){let l=L[i];
+    if(/^\s*<callout/.test(l)){while(i<L.length&&!/<\/callout>/.test(L[i]))i++;continue}
+    if(/^\s*<table/.test(l)){let buf='';while(i<L.length){buf+=L[i]+'\n';if(/<\/table>/.test(L[i]))break;i++}closeL(0);flushT();const T=tables(buf)[0]||[];if(T.length){tb=T.map(r=>r.map(c=>c.replace(/<br\s*\/?>/gi,' ')));flushT()}continue}
+    if(/^\s*\|/.test(l)){closeL(0);if(/^\s*\|\s*-{3}/.test(l))continue;const cells=l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>c.trim());(tb=tb||[]).push(cells);continue}
+    flushT();
+    const b=/^(\s*)[-*] (.*)$/.exec(l);
+    if(b){const d=Math.floor(b[1].replace(/\t/g,'  ').length/2)+1;if(st.length<d){while(st.length<d){h+='<ul><li>';st.push(1)}}else{closeL(d);h+='</li><li>'}h+=inl(b[2]);continue}
+    closeL(0);
+    if(/^### /.test(l))h+=`<h5>${inl(l.slice(4))}</h5>`;else if(/^## /.test(l))h+=`<h4>${inl(l.slice(3))}</h4>`;else if(l.trim()&&!/^<\/?(toggle|p)/.test(l.trim()))h+=`<p>${inl(l)}</p>`}
+  closeL(0);flushT();return h}
+const pubOf=r=>r.pub!=null?r.pub:(pubs[r.url]||'');
+const st={rows:null,page:null};
+
+/* ---------- parsing ---------- */
+function asObj(p){if(typeof p==='string'){try{return JSON.parse(p)}catch(e){return{text:p}}}return p||{}}
+function normRows(p){const o=asObj(p);return (o.results||[]).map(r=>({
+  name:clean(r['활동명']),cat:r['카테고리(대분류)']||'',sub:r['카테고리(소분류)']||'',co:r['회사']||'',
+  s:r['date:시작일:start']||'',e:r['date:종료일:start']||'',tech:arr(r['기술스택']),task:arr(r['수행업무']),role:arr(r['역할']),
+  sum:clean(r['요약']),url:safeUrl(r.url),work:safeUrl(r['작업 페이지'])})).map((r,i)=>(r.id='a'+i,r))}
+function tables(t){return (t.match(/<table[\s\S]*?<\/table>/g)||[]).map(tb=>(tb.match(/<tr[^>]*>[\s\S]*?<\/tr>/g)||[]).map(tr=>(tr.match(/<td[^>]*>([\s\S]*?)<\/td>/g)||[]).map(td=>td.replace(/^<td[^>]*>|<\/td>$/g,'').trim())))}
+function parsePage(p){
+  const o=asObj(p),t=String(o.text||'');const out={};
+  const body=(t.split('<content>')[1]||t);
+  out.headline=clean((/^## (.+)$/m.exec(body)||[])[1]||'');
+  const em=/Email\s*:?\s*(?:<\/b>)?\s*:?\s*([\w.+-]+@[\w-]+\.[\w.]+)/.exec(body);out.email=em?em[1]:'';
+  const li=/\[([^\]]+)\]\((https:\/\/www\.linkedin\.com[^)\s]+)\)/.exec(body);out.li=li?{t:li[1],u:li[2]}:null;
+  const cal=(/<callout[^>]*>([\s\S]*?)<\/callout>/.exec(body)||[])[1]||'';
+  const lines=cal.split('\n').map(s=>s.trim()).filter(Boolean);
+  out.intro=clean(lines[0]||'');out.strengths=[];
+  for(let i=1;i<lines.length;i++){if(lines[i].startsWith('- ')&&lines[i+1]&&!lines[i+1].startsWith('- ')){out.strengths.push({k:clean(lines[i].slice(2)),v:clean(lines[i+1])});i++}}
+  const secs=body.split(/\n(?=## )/);const sec=k=>secs.find(s=>s.split('\n')[0].includes(k))||'';
+  out.career=(tables(sec('경력 (Career)'))[0]||[]).slice(1);
+  out.skills=(tables(sec('핵심 역량'))[0]||[]).slice(1);
+  out.edu=(tables(sec('학력'))[0]||[]).slice(1);
+  const ct=(tables(sec('자격증'))[0]||[]).slice(1);out.certLinks={};
+  ct.forEach(r=>{const m=/\[([^\]]+)\]\((https:[^)\s]+)\)/.exec(r[0]||'');if(m)out.certLinks[clean(m[1]).toLowerCase()]=m[2]});
+  out.lead=(sec('리더십').match(/<callout[^>]*>[\s\S]*?<\/callout>/g)||[]).map(c=>{
+    const inner=c.replace(/^<callout[^>]*>|<\/callout>$/g,'');const ls=inner.split('\n').map(s=>s.trim()).filter(Boolean);
+    return{h:clean(ls[0]||''),b:ls.slice(1).filter(s=>s.startsWith('- ')).map(s=>clean(s.slice(2)))}});
+  return out}
+
+/* ---------- render ---------- */
+const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',brief:'M3 8h18v12H3zM8 8V5h8v3M3 13h18',
+code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',flag:'M5 21V4M5 4h11l-2 4 2 4H5',badge:'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4',cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6',
+db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',chart:'M3 20h18M6 20v-6M11 20V6M16 20v-9M21 20V3',
+gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',box:'M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10',
+flow:'M3 5h6v5H3zM15 14h6v5h-6zM6 10v3a3 3 0 0 0 3 3h6',layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+server:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',spark:'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M6 18l3-3M15 9l3-3',mail:'M3 6h18v12H3zM3 7l9 6 9-6',
+link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+flask:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10',people:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5',
+doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',lang:'M4 5h8M8 3v2M5 5c0 4 3 7 7 8M11 5c0 4-3 7-7 8M13 21l4-9 4 9M14.5 18h5',x:'M6 6l12 12M18 6L6 18',
+shield:'M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z',cloud:'M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z',ai:'M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z'};
+const ico=(n,s=20,w=1.8)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]||P.spark}"/></svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ico(e.dataset.ic,22));
+$('pmX').innerHTML=ico('x',18,2.2);
+const SUBV={'데이터 플랫폼':['db','var(--c1)'],'데이터 분석':['chart','var(--c2)'],'운영보수':['gear','var(--c3)'],'ERP':['box','var(--c4)'],'데이터 엔지니어링':['flow','var(--c5)']};
+const subv=r=>SUBV[r.sub]||['spark','var(--c5)'];
+const cover=(r,big)=>{const [ic,col]=subv(r);return `<div class="cv${r.cat==='PoC'?' poc':''}" style="background-color:${col}">${ico(ic,big?48:38,1.5)}<span class="k">${esc(r.cat)}${r.sub?' · '+esc(r.sub):''}</span></div>`};
+function period(s,e,ongoing){return `${esc(ym(s))} ~ ${e?esc(ym(e)):(ongoing?'진행 중':'')}`}
+const isProj=r=>r.cat==='프로젝트'||r.cat==='PoC';
+
+/* tabs */
+const TABS=[['overview','개요','home'],['projects','프로젝트','grid'],['career','경력','brief'],['skills','기술','code'],['leadership','리더십','flag'],['certs','자격증','badge'],['edu','학력·어학','cap']];
+$('tabs').innerHTML=TABS.map(([k,l,i])=>`<button class="tab" role="tab" id="t-${k}" data-k="${k}" aria-controls="v-${k}" aria-selected="false" type="button">${ico(i,18)}${l}</button>`).join('');
+function show(k){if(!TABS.some(t=>t[0]===k))k='overview';TABS.forEach(([t])=>{$('v-'+t).hidden=t!==k;$('t-'+t).setAttribute('aria-selected',String(t===k))});
+  try{const h=document.getElementById('howto');if(h)h.style.display=k==='overview'?'':'none'}catch(e){}
+  if(k==='overview')drawTL();try{const t=$('t-'+k),bx=$('tabs');bx.scrollLeft=t.offsetLeft-bx.offsetLeft-16}catch(e){}window.scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const k=b.dataset.k;if(location.hash!=='#'+k)location.hash=k;else show(k)});
+$('tabs').addEventListener('keydown',e=>{if(!/Arrow(Up|Down|Left|Right)/.test(e.key))return;const i=TABS.findIndex(t=>$('t-'+t[0])===document.activeElement);if(i<0)return;e.preventDefault();
+  const n=TABS[(i+(/Down|Right/.test(e.key)?1:TABS.length-1))%TABS.length][0];$('t-'+n).focus();location.hash=n});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+function renderHero(){
+  if(page){$('headline').textContent=page.headline||'포트폴리오';$('intro').textContent=page.intro||'';
+    const nm=/,\s*([^\s,]+?)입니다/.exec(page.headline||'');$('sideName').textContent=nm?nm[1]:'Portfolio';
+    const c=[];if(page.email)c.push(`<span class="chipl">${ico('mail',16)}${esc(page.email)}</span>`);
+    if(page.li)c.push(`<a class="chipl" href="${esc(page.li.u)}" target="_blank" rel="noopener">${ico('link',16)}LinkedIn · ${esc(page.li.t)}</a>`);
+    $('contact').innerHTML=c.join('');
+    const sic=k=>/platform/i.test(k)?'server':/process/i.test(k)?'flow':/infra/i.test(k)?'layers':/democrat|bi\b|dash/i.test(k)?'chart':/collab|global|doc/i.test(k)?'globe':'spark';
+    $('strengths').innerHTML=page.strengths.map(x=>`<div class="str"><i>${ico(sic(x.k),20)}</i><b>${esc(x.k)}</b><p>${esc(x.v)}</p></div>`).join('');
+    let m=0;page.career.forEach(r=>{const ds=(r[0]||'').match(/\d{4}-\d{2}/g)||[];const a=mon(ds[0]),b=ds[1]?mon(ds[1]):NOWM;if(a!=null)m+=b-a+1});
+    $('kCareer').textContent=m?`${Math.floor(m/12)}년 ${m%12}개월`:'–';$('careerSub').textContent=m?`총 ${Math.floor(m/12)}년 ${m%12}개월`:''}
+  if(rows){const c=k=>rows.filter(r=>r.cat===k).length;$('kProj').textContent=c('프로젝트');$('kPoc').textContent=c('PoC');
+    $('kCert').textContent=rows.filter(r=>r.cat==='자격증'&&(!r.e||r.e>=TODAY)).length}}
+
+function renderCards(){
+  if(!rows)return;const q=$('q').value.trim().toLowerCase(),co=$('co').value;
+  const list=rows.filter(r=>isProj(r)&&(filter==='all'||r.cat===filter)&&(!co||r.co===co)&&(!q||(r.name+' '+r.tech.join(' ')+' '+r.sum).toLowerCase().includes(q)));
+  $('cnt').textContent=`${list.length}건`;
+  $('cards').innerHTML=list.length?list.map(r=>`<article class="card" tabindex="0" role="button" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 상세 보기">${cover(r)}
+    <div class="cb"><div class="per">${period(r.s,r.e,true)} · ${esc(r.co)}</div><h3>${esc(r.name)}</h3><p class="sum">${esc(r.sum)}</p>
+    <div class="tags">${r.role.map(x=>`<span class="tag r">${esc(x)}</span>`).join('')}${r.tech.slice(0,4).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${r.tech.length>4?`<span class="tag">+${r.tech.length-4}</span>`:''}</div>
+    <div class="foot"><span>${esc(r.task.slice(0,2).join(' · '))}</span>${pubOf(r)?'<b>상세 보기 →</b>':''}</div></div></article>`).join('')
+   :'<div class="empty">조건에 맞는 활동이 없습니다.</div>'}
+
+function openProj(id){const r=(rows||[]).find(x=>x.id===id);if(!r)return;const pb=pubOf(r);
+  $('pmBody').innerHTML=`${cover(r,true)}<div class="mb"><div class="per" style="color:var(--mute);font-size:14px">${period(r.s,r.e,true)} · ${esc(r.co)}</div>
+  <h3 id="pmTitle">${esc(r.name)}</h3><p style="margin:0;color:var(--mute)">${esc(r.sum)}</p>
+  <dl>${r.role.length?`<dt>역할</dt><dd><div class="tags">${r.role.map(x=>`<span class="tag r">${esc(x)}</span>`).join('')}</div></dd>`:''}
+  ${r.task.length?`<dt>수행업무</dt><dd><div class="tags">${r.task.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></dd>`:''}
+  ${r.tech.length?`<dt>기술스택</dt><dd><div class="tags">${r.tech.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></dd>`:''}
+  ${SNAP||!(r.url||r.work)?'':`<dt>링크</dt><dd>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">상세 페이지</a>`:''}${r.work?` · <a href="${esc(r.work)}" target="_blank" rel="noopener">작업 자료</a>`:''}</dd>`}</dl>
+  ${pb?`<div class="pub">${SNAP?'':'<b class="lbl">🌐 공개용 영역 (공유용 페이지에 표시)</b>'}${md(pb)}</div>`:(SNAP?'':'<div class="pub"><b class="lbl">🌐 공개용 영역 없음 — 공유용 페이지에는 요약만 표시</b></div>')}</div>`;
+  $('pm').hidden=false;$('pm').dataset.id=id;$('pmX').focus()}
+function closeProj(){$('pm').hidden=true;$('pm').dataset.id='';const c=document.querySelector(`.card[data-id="${CSS.escape(lastOpen||'')}"]`);if(c)c.focus()}
+let lastOpen='';
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastOpen=c.dataset.id;openProj(c.dataset.id)}});
+$('cards').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();lastOpen=c.dataset.id;openProj(c.dataset.id)}});
+$('pmX').addEventListener('click',closeProj);$('pm').addEventListener('click',e=>{if(e.target===$('pm'))closeProj()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pm').hidden)closeProj()});
+
+function renderCompanies(){if(!rows)return;const cur=$('co').value;const cos=[...new Set(rows.filter(r=>r.co).map(r=>r.co))];
+  $('co').innerHTML='<option value="">모든 회사</option>'+cos.map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('')}
+
+function renderCareer(){if(!page)return;$('ctl').innerHTML=page.career.map(r=>{
+  const co=clean(r[1]||'').split('\n');const tasks=clean(r[3]||'').split(/\n|•/).map(s=>s.trim()).filter(Boolean);
+  const ds=(r[0]||'').match(/\d{4}-\d{2}/g)||[];const a=mon(ds[0]),b=ds[1]?mon(ds[1]):NOWM;const m=a!=null?b-a+1:0;
+  const dur=m?(m>=12?`${Math.floor(m/12)}년 `:'')+(m%12?`${m%12}개월`:''):'';
+  const roles=clean(r[2]||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  return `<li><div class="when">${esc(clean(r[0]).replace(/\s*~\s*/,' ~ '))}<small>${esc(dur)}</small></div><span class="pin"></span>
+  <div class="body"><h3>${esc(co[0])}</h3>${co[1]?`<p class="meta">${esc(co.slice(1).join(' '))}</p>`:''}<div class="role">${roles.map(x=>`<span class="tag r">${esc(x)}</span>`).join('')}</div>
+  <ul>${tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></li>`}).join('')}
+
+function renderSkills(){const f={};(rows||[]).filter(isProj).forEach(r=>r.tech.forEach(t=>f[t]=(f[t]||0)+1));
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,'');const fn={};Object.entries(f).forEach(([k,v])=>fn[norm(k)]=(fn[norm(k)]||0)+v);
+  const kic=k=>/cloud|platform/i.test(k)?'cloud':/engineer/i.test(k)?'flow':/ai|gen/i.test(k)?'ai':/devops|iac/i.test(k)?'code':/bi|거버넌스|govern/i.test(k)?'chart':'spark';
+  if(page)$('skg').innerHTML=page.skills.map(r=>{const k=clean(r[0]);const items=clean(r[1]).split(/,\s*/).filter(Boolean);
+    return `<div class="skc"><div class="hd"><i>${ico(kic(k),20)}</i><b>${esc(k)}</b></div><div class="tags">${items.map(t=>{const n=fn[norm(t)]||0;return `<span class="tch${n?' u':''}">${esc(t)}${n?`<sup>${n}</sup>`:''}</span>`}).join('')}</div></div>`}).join('');
+  if(rows){const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,12),mx=top[0]?top[0][1]:1;
+    $('freq').innerHTML=top.map(([k,n])=>`<div class="frow"><span>${esc(k)}</span><div class="tr"><div class="fl" style="width:${(n/mx*100).toFixed(1)}%"></div></div><span class="n">${n}</span></div>`).join('')}}
+
+function renderLead(){const L=page?page.lead:[];
+  const card=(h,bs,ic)=>{const m=/^(.*?)\s*(?:—\s*["“](.*)["”])?$/.exec(h)||[h,h];
+    return `<div class="ldc"><div class="hd"><i>${ico(ic,22)}</i><div><h3>${esc(m[1]||h)}</h3>${m[2]?`<p class="q">“${esc(m[2])}”</p>`:''}</div></div>
+    <div class="kv">${bs.map(b=>{const i=b.indexOf(':');return i>0&&i<30?`<div><b>${esc(b.slice(0,i))}</b><span>${esc(b.slice(i+1).trim())}</span></div>`:`<div><span>${esc(b)}</span></div>`}).join('')}</div></div>`};
+  $('ldg').innerHTML=L.length?L.map((x,i)=>card(x.h,x.b,/리더|leader/i.test(x.h)?'people':i?'doc':'flag')).join(''):
+    (rows||[]).filter(r=>r.cat==='사내활동').map(r=>card(r.name,[r.sum],'people')).join('')}
+
+function renderCerts(){if(!rows)return;const links=page?page.certLinks:{};const C=rows.filter(r=>r.cat==='자격증');
+  const valid=C.filter(r=>!r.e||r.e>=TODAY).length;$('certSub').textContent=`보유 ${C.length}개 · 유효 ${valid}개`;
+  $('ceg').innerHTML=C.map(r=>{const ex=r.e&&r.e<TODAY;const issuer=(r.sum.split('·')[0]||'').replace(/Certified/i,'').trim();
+    const u=safeUrl(links[r.name.toLowerCase()]);const col=/databricks/i.test(issuer)?'var(--brick)':'var(--c5)';
+    let pct=0;if(r.e){const a=Date.parse(r.s),b=Date.parse(r.e),n=Date.now();pct=Math.max(0,Math.min(100,(n-a)/(b-a)*100))}
+    return `<div class="cer${ex?' ex':''}"><svg viewBox="0 0 52 60" width="52" height="60" aria-hidden="true"><path d="M26 2l22 8v18c0 15-10 24-22 30C14 52 4 43 4 28V10z" fill="${col}"/><text x="26" y="36" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Schibsted Grotesk,sans-serif">${esc((issuer[0]||'?').toUpperCase())}</text></svg>
+    <div><h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</h3><div class="d">${esc(issuer)} · 취득 ${esc(r.s)}${r.e?` · 만료 ${esc(r.e)}`:''}</div>
+    ${r.e?(ex?'<span class="st ex">만료</span>':'<span class="st ok">유효</span>'):'<span class="st nx">만료 없음</span>'}${r.e&&!ex?`<div class="vb" title="유효기간 경과율"><i style="width:${pct.toFixed(0)}%"></i></div>`:''}</div></div>`}).join('')}
+
+function renderEdu(){let h='';
+  if(page)page.edu.filter(r=>clean(r[0])==='학력').forEach(r=>{h+=`<div class="edc"><i>${ico('cap',24)}</i><div><h3>${esc(clean(r[1]))}</h3><p>${esc(clean(r[2]))}</p></div></div>`});
+  if(rows)rows.filter(r=>r.cat==='교육').forEach(r=>{h+=`<div class="edc"><i>${ico('doc',24)}</i><div><h3>${esc(r.name)} <span style="font-weight:400;color:var(--mute);font-size:14px">· ${esc(r.co)}</span></h3><p>${esc(ym(r.s))} ~ ${esc(ym(r.e))}${r.sum?' · '+esc(r.sum):''}</p></div></div>`});
+  $('edg').innerHTML=h;
+  if(rows)$('lng').innerHTML=rows.filter(r=>r.cat==='어학').map(r=>{const m=/^(\S+)\s*(.*)$/.exec(r.name)||[r.name,r.name,''];const sc=m[2].replace(/\s*\(.*\)\s*/,'')||m[2];
+    return `<div class="lt">${ico('lang',22)}<div class="num">${esc(sc||m[1])}</div><b>${esc(m[1])}</b><small>${esc(r.sum)} · ${esc(ym(r.s))}${/\((.+)\)/.test(r.name)?' · '+esc(/\((.+)\)/.exec(r.name)[1]):''}</small></div>`}).join('')}
+
+/* ---------- timeline ---------- */
+const svg=$('tlSvg'),fig=$('tl');
+function drawTL(){
+  if(!rows){svg.innerHTML='';return}
+  const W=fig.clientWidth;if(!W)return;const items=rows.filter(r=>['프로젝트','PoC','교육'].includes(r.cat)&&r.co&&mon(r.s)!=null);
+  const certs=rows.filter(r=>r.cat==='자격증'&&mon(r.s)!=null);
+  const all=items.map(r=>mon(r.s)).concat(certs.map(r=>mon(r.s)));if(!all.length)return;
+  const m0=Math.floor(Math.min(...all)/12)*12,m1=NOWM+3;
+  const cos=[...new Set(items.map(r=>r.co))].sort((a,b)=>Math.min(...items.filter(r=>r.co===b).map(r=>mon(r.s)))-Math.min(...items.filter(r=>r.co===a).map(r=>mon(r.s))));
+  const LW=W<520?0:118,PR=10,x=m=>LW+(m-m0)/(m1-m0)*(W-LW-PR),BH=20,GAP=6,PAD=10;
+  let y=24,out=[],lanes=[];
+  cos.forEach(co=>{const its=items.filter(r=>r.co===co).sort((a,b)=>mon(a.s)-mon(b.s));const ends=[];
+    its.forEach(r=>{const a=mon(r.s),b=r.e?mon(r.e)+1:NOWM+1;let k=ends.findIndex(e=>e<=a);if(k<0){k=ends.length;ends.push(0)}ends[k]=b;r._k=k;r._a=a;r._b=b});
+    const h=PAD*2+Math.max(1,ends.length)*(BH+GAP)-GAP;lanes.push({co,y,h,its});y+=h});
+  const cy=y+PAD+8;y=cy+PAD+10;
+  const H=y+4;fig.style.height=H+'px';
+  for(let yy=Math.ceil(m0/12)*12;yy<=m1;yy+=12){const X=x(yy);const yr=yy/12;
+    if(W<520&&yr%2)continue;out.push(`<line x1="${X}" x2="${X}" y1="18" y2="${H}" stroke="var(--rule)"/><text x="${X+3}" y="13" font-size="11" fill="var(--mute)">${W<520?"'"+String(yr).slice(2):yr}</text>`)}
+  lanes.forEach(l=>{out.push(`<line x1="0" x2="${W}" y1="${l.y}" y2="${l.y}" stroke="var(--rule)"/>`);
+    if(LW)out.push(`<text x="0" y="${l.y+PAD+14}" font-size="12" font-weight="700" fill="var(--ink)">${esc(l.co.length>12?l.co.slice(0,11)+'…':l.co)}</text>`);
+    l.its.forEach(r=>{const X0=x(r._a),X1=Math.max(x(r._b),X0+6),Y=l.y+PAD+r._k*(BH+GAP),w=X1-X0;
+      const fill=r.cat==='PoC'?'var(--brick)':r.cat==='교육'?'none':'var(--bar)';const stroke=r.cat==='교육'?'var(--mute)':'none';
+      const tc=r.cat==='교육'?'var(--ink)':(r.cat==='PoC'?'#fff':'var(--barTxt)');
+      const lbl=r.name.replace(/^\[([^\]]+)\].*$/,'$1');const fits=w>lbl.length*7+10;
+      out.push(`<g class="bar" data-id="${esc(r.id)}"><title>${esc(r.name)} (${esc(ym(r.s))} ~ ${esc(r.e?ym(r.e):'진행 중')})</title><rect x="${X0}" y="${Y}" width="${w}" height="${BH}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${fits?`<text x="${X0+6}" y="${Y+14}" font-size="11" fill="${tc}">${esc(lbl)}</text>`:''}</g>`)})});
+  out.push(`<line x1="0" x2="${W}" y1="${cy-PAD}" y2="${cy-PAD}" stroke="var(--rule)"/>`);
+  if(LW)out.push(`<text x="0" y="${cy+4}" font-size="12" font-weight="700" fill="var(--ink)">자격증</text>`);
+  certs.forEach(r=>{const X=x(mon(r.s)+.5);out.push(`<g><title>${esc(r.name)} (${esc(r.s)})</title><path d="M${X} ${cy-6} L${X+6} ${cy} L${X} ${cy+6} L${X-6} ${cy}Z" fill="var(--brick)" stroke="var(--panel)" stroke-width="1.5"/></g>`)});
+  const nx=x(NOWM+1);out.push(`<line x1="${nx}" x2="${nx}" y1="18" y2="${H}" stroke="var(--brick)" stroke-dasharray="3 3"/>`);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out.join('')}
+const ro=new ResizeObserver(drawTL);ro.observe(fig);
+svg.addEventListener('click',e=>{const g=e.target.closest('.bar');if(!g)return;const r=(rows||[]).find(x=>x.id===g.dataset.id);if(r&&isProj(r)){lastOpen=r.id;openProj(r.id)}});
+
+function renderAll(){renderHero();renderCompanies();renderCards();renderCareer();renderSkills();renderLead();renderCerts();renderEdu();drawTL();
+  const o=$('pm').dataset.id;if(o&&!$('pm').hidden)openProj(o)}
+
+/* ---------- controls ---------- */
+function setChips(){document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===filter)))}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;setChips();renderCards()}));
+$('q').addEventListener('input',renderCards);$('co').addEventListener('change',renderCards);
+show(location.hash.slice(1));
+
+if(SNAP){rows=SNAP.rows||[];page=SNAP.page||null;$('projSub').textContent='카드를 누르면 상세 내용을 볼 수 있습니다.';renderAll()}
+else{
+/* ---------- sync status ---------- */
+function setSync(kind,txt){$('dot').className='dot '+(kind||'');$('syncTxt').textContent=txt}
+function stamp(){const t=Math.min(...[st.rows,st.page].filter(Boolean));if(!isFinite(t))return;
+  const d=new Date(t);setSync('ok',`동기화 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`)}
+function notice(txt,showAllow){$('noticeBand').hidden=!txt;$('notice').classList.toggle('on',!!txt);$('noticeTxt').textContent=txt||'';$('allow').hidden=!showAllow}
+const DENY=['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest','selection_required','consent_required'];
+function onErr(err,which){const c=err&&err.code||'upstream_error';
+  const msg={needs_reauth:'Notion 연결이 만료되었습니다. claude.ai 설정 → 커넥터에서 Notion을 다시 연결해 주세요.',
+    server_not_connected:'Notion 커넥터가 없습니다. claude.ai 설정 → 커넥터에서 Notion을 추가해 주세요.',
+    selection_required:'Notion 커넥터가 여러 개입니다. 사용할 커넥터를 선택해 주세요.',
+    approval_required:'이 페이지가 Notion을 읽으려면 허용이 필요합니다.',
+    not_in_manifest:'이 화면에서는 Notion 읽기가 허용되지 않았습니다.',
+    blocked_by_policy:'조직 정책으로 Notion 읽기가 차단되었습니다.',
+    consent_required:'이 페이지의 Notion 접근이 허용되지 않았습니다.'}[c];
+  if(DENY.includes(c)){if(which==='rows')rows=null;else page=null;renderAll();setSync('warn','Notion 연결 필요');notice(msg,c==='approval_required'||c==='consent_required')}
+  else{setSync('warn','동기화 지연 · 이전 데이터');if(c==='tool_error')notice('Notion 응답 오류: '+(err.message||'').slice(0,160),false)}}
+
+let mcp=null;
+const watched=new Set();
+function watchDetails(){if(!mcp||!rows)return;rows.filter(r=>isProj(r)&&r.url&&!watched.has(r.url)).forEach(r=>{watched.add(r.url);const id=r.url.split('/').pop().split('?')[0];
+  mcp.watchTool('Notion','notion-fetch',{id},ev=>{if(ev.type!=='data')return;try{pubs[r.url]=extractPublic(ev.result.payload);renderCards();const o=$('pm').dataset.id;if(o&&!$('pm').hidden)openProj(o)}catch(e){}},{refetchInterval:600000})})}
+function onData(which,res){const p=res&&res.payload;const t=res&&res.cache?res.cache.storedAt:Date.now();
+  try{if(which==='rows'){rows=normRows(p);store.set('pf.rows',{p,t});watchDetails()}else{page=parsePage(p);store.set('pf.page',{p,t})}}catch(e){return onErr({code:'upstream_error'},which)}
+  st[which]=t;notice('');renderAll();stamp()}
+function startWatch(){const opt={refetchInterval:300000};
+  mcp.watchTool('Notion','notion-query-data-sources',ROWS_IN,ev=>ev.type==='data'?onData('rows',ev.result):onErr(ev.error,'rows'),opt);
+  mcp.watchTool('Notion','notion-fetch',PAGE_IN,ev=>ev.type==='data'?onData('page',ev.result):onErr(ev.error,'page'),opt)}
+async function callBoth(){if(!mcp)return;setSync('','불러오는 중…');
+  await Promise.all([mcp.callTool('Notion','notion-query-data-sources',ROWS_IN,{cache:{refresh:true}}).then(r=>onData('rows',r),e=>onErr(e,'rows')),
+    mcp.callTool('Notion','notion-fetch',PAGE_IN,{cache:{refresh:true}}).then(r=>onData('page',r),e=>onErr(e,'page'))])}
+$('refresh').addEventListener('click',callBoth);$('snapBtn').addEventListener('click',makeSnap);$('allow').addEventListener('click',callBoth);
+
+/* last-good copy for this browser, shown until live data arrives */
+const cr=store.get('pf.rows'),cp=store.get('pf.page');
+try{if(cr){rows=normRows(cr.p);st.rows=cr.t}if(cp){page=parsePage(cp.p);st.page=cp.t}}catch(e){}
+renderAll();if(cr||cp)stamp();
+
+const use=window.claude&&window.claude.use;
+if(use){window.claude.use('mcp').then(m=>{mcp=m;if(!mcp){setSync('warn','실시간 연결 불가');
+    notice(rows?'이 화면에서는 Notion 실시간 연결을 쓸 수 없어 마지막으로 저장된 데이터를 표시합니다.':'이 화면에서는 Notion 연결을 사용할 수 없습니다. claude.ai에서 이 페이지를 열어 주세요.',false);return}
+  startWatch()}).catch(()=>setSync('warn','실시간 연결 불가'))}
+else{setSync('warn','실시간 연결 불가');notice('claude.ai에서 열어야 Notion 데이터가 표시됩니다.',false)}
+
+/* ---------- share snapshot ---------- */
+function snapHtml(){
+  const c=document.documentElement.cloneNode(true);c.removeAttribute('data-theme');c.removeAttribute('style');c.removeAttribute('class');
+  c.querySelectorAll('head>*:not([data-pf]),body>*:not([data-pf])').forEach(n=>n.remove());
+  c.querySelectorAll('.sync,#noticeBand,#howto,footer').forEach(n=>n.remove());
+  const pm=c.querySelector('#pm');if(pm){pm.setAttribute('hidden','');pm.removeAttribute('data-id');pm.querySelector('#pmBody').innerHTML=''}
+  const cd=c.querySelector('#cards');if(cd)cd.innerHTML='';const ps=c.querySelector('#projSub');if(ps)ps.textContent='카드를 누르면 상세 내용을 볼 수 있습니다.';
+  for(const w=document.createTreeWalker(c,NodeFilter.SHOW_COMMENT),cm=[];w.nextNode()||(cm.forEach(n=>n.remove()),0);)cm.push(w.currentNode);
+  const data={rows:rows.map(r=>Object.assign({},r,{pub:pubOf(r),url:'',work:''})),page,at:new Date().toISOString()};
+  const tag=document.createElement('script');tag.type='application/json';tag.id='pf-snap';tag.setAttribute('data-pf','');
+  tag.textContent=JSON.stringify(data).replace(/</g,'\\u003c');
+  c.querySelector('head').appendChild(tag);
+  return '<!DOCTYPE html>\n'+c.outerHTML.replace('<script type="application/json" id="pf-snap" data-pf="">','<script type="application/json" id="pf-snap">')}
+async function makeSnap(){
+  if(!rows||!page){notice('Notion 데이터를 모두 불러온 뒤 스냅샷을 만들 수 있습니다.',false);return}
+  const html=snapHtml(),d=new Date(),fn=`portfolio-snapshot-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.html`;
+  const dl=await window.claude.use('downloads').catch(()=>null);
+  if(dl){try{await dl.save({filename:fn,data:html});notice('스냅샷 파일을 저장했습니다: '+fn,false);return}
+    catch(e){if(e&&e.code==='declined'){notice('저장을 취소했습니다.',false);return}if(e&&e.code==='rate_limited'){notice('저장 창이 이미 열려 있습니다. 잠시 후 다시 눌러 주세요.',false);return}}}
+  try{await navigator.clipboard.writeText(html);notice('이 화면에서는 파일 저장을 쓸 수 없어 스냅샷 HTML을 클립보드에 복사했습니다.',false)}
+  catch(e){notice('이 화면에서는 스냅샷을 저장할 수 없습니다. claude.ai에서 열어 다시 시도해 주세요.',false)}}
+}
+}
+</script>
+</body>
+</html>
